@@ -65,10 +65,6 @@ export default function ComparePage() {
                   metrics.
                 </h2>
               </div>
-              <div className="section_meta">
-                <div className="section_meta-text">( Head-to-Head )</div>
-                <div className="section_meta-text">Real operational efficiency gains</div>
-              </div>
             </div>
 
             <div className="bg-white rounded-3xl p-6 md:p-10 border border-black/10 shadow-sm">
@@ -89,10 +85,6 @@ export default function ComparePage() {
                   <br />
                   advantages.
                 </h2>
-              </div>
-              <div className="section_meta">
-                <div className="section_meta-text">( Core Returns )</div>
-                <div className="section_meta-text">Immediate administrative ROI</div>
               </div>
             </div>
 
@@ -131,10 +123,6 @@ export default function ComparePage() {
                   <br />
                   in 6 days.
                 </h2>
-              </div>
-              <div className="section_meta">
-                <div className="section_meta-text">( Zero Hassle )</div>
-                <div className="section_meta-text">Step-by-step rollout schedule</div>
               </div>
             </div>
 

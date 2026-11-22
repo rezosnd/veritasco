@@ -89,7 +89,6 @@ export function HowItWorks() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16 border-b border-[rgba(10,10,10,0.08)] pb-8">
           <div>
-            <div className="label-mono mb-3 text-[#737373]">( Execution Sequence )</div>
             <h2 className="heading-style-h2 text-[#0a0a0a] tracking-tight">
               How Attendance Works
             </h2>
@@ -128,11 +127,6 @@ export function HowItWorks() {
                 </p>
               </div>
 
-              {/* Footnote */}
-              <div className="mt-8 pt-4 border-t border-[rgba(10,10,10,0.06)] flex items-center justify-between text-[11px] label-mono text-[#a3a3a3]">
-                <span>VERITASCO BIOMETRIC PROTOCOL</span>
-                <span>VERIFIED</span>
-              </div>
             </div>
           ))}
         </div>
@@ -140,7 +134,6 @@ export function HowItWorks() {
         {/* Bottom Efficiency Callout */}
         <div className="mt-12 p-8 md:p-10 rounded-3xl border border-[rgba(10,10,10,0.08)] bg-[#faf9f5] flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div className="space-y-1">
-            <div className="label-mono text-xs text-[#737373]">( Class Efficiency Benchmark )</div>
             <div className="text-lg md:text-xl font-medium text-[#0a0a0a]">
               Complete attendance for 50 students in under 3 minutes
             </div>

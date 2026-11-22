@@ -97,19 +97,19 @@ export function InteractiveFAQ() {
       <div className="mt-16 grid grid-cols-2 md:grid-cols-4 border-t border-l border-black/10">
         <div className="p-6 md:p-8 border-r border-b border-black/10">
           <div className="heading-style-h3 text-[#0a0a0a] mb-1">{faqData.length}+</div>
-          <div className="label-mono text-[10px] text-black/50">( Questions Answered )</div>
+          <div className="label-mono text-[10px] text-black/50">Questions Answered</div>
         </div>
         <div className="p-6 md:p-8 border-r border-b border-black/10">
           <div className="heading-style-h3 text-[#0a0a0a] mb-1">24/7</div>
-          <div className="label-mono text-[10px] text-black/50">( Support Desk )</div>
+          <div className="label-mono text-[10px] text-black/50">Support Desk</div>
         </div>
         <div className="p-6 md:p-8 border-r border-b border-black/10">
           <div className="heading-style-h3 text-[#0a0a0a] mb-1">99.9%</div>
-          <div className="label-mono text-[10px] text-black/50">( Scan Accuracy )</div>
+          <div className="label-mono text-[10px] text-black/50">Scan Accuracy</div>
         </div>
         <div className="p-6 md:p-8 border-r border-b border-black/10">
           <div className="heading-style-h3 text-[#0a0a0a] mb-1">500+</div>
-          <div className="label-mono text-[10px] text-black/50">( Active Schools )</div>
+          <div className="label-mono text-[10px] text-black/50">Active Schools</div>
         </div>
       </div>
     </div>

@@ -86,9 +86,6 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
         {/* Top Header & Mode Toggle */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-white/10 pr-10">
           <div>
-            <div className="label-mono is-light text-[10px] mb-1">
-              ( VeritasCo Consultation )
-            </div>
             <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
               Schedule Session or Send Inquiry
             </h2>

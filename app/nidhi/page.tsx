@@ -105,9 +105,7 @@ export default function NidhiPage() {
                     <div className="heading-style-h2 text-[#0a0a0a] mb-2">
                       <StatsCounter end={s.end} suffix={s.suffix} />
                     </div>
-                    <div className="label-mono text-[10px] text-black/50">
-                      ( {s.label} )
-                    </div>
+                    <div className="label-mono text-[10px] text-black/50">{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -127,10 +125,6 @@ export default function NidhiPage() {
                     Infrastructure.
                   </h2>
                 </div>
-                <div className="section_meta">
-                  <div className="section_meta-text">( 08 Financial Systems )</div>
-                  <div className="section_meta-text">End-to-end ledger and regulatory compliance</div>
-                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/10">
@@ -141,7 +135,7 @@ export default function NidhiPage() {
                   >
                     <div className="flex items-center justify-between mb-8">
                       <m.icon className="w-5 h-5 text-white/60" />
-                      <span className="label-mono is-light text-[10px]">( {m.num} )</span>
+                      <span className="label-mono is-light text-[10px]">{m.num}</span>
                     </div>
                     <h3 className="font-display text-xl font-semibold text-white mb-3">
                       {m.title}
@@ -167,10 +161,6 @@ export default function NidhiPage() {
                     <br />
                     Access.
                   </h2>
-                </div>
-                <div className="section_meta">
-                  <div className="section_meta-text">( Digital Services )</div>
-                  <div className="section_meta-text">Web, Mobile &amp; API Integration</div>
                 </div>
               </div>
 

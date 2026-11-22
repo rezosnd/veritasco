@@ -81,9 +81,7 @@ export default function TestimonialsPage() {
                   <div className="heading-style-h2 text-white mb-2">
                     {s.value}
                   </div>
-                  <div className="label-mono is-light text-[10px]">
-                    ( {s.label} )
-                  </div>
+                  <div className="label-mono is-light text-[10px]">{s.label}</div>
                 </div>
               ))}
             </div>
@@ -103,10 +101,6 @@ export default function TestimonialsPage() {
                   the field.
                 </h2>
               </div>
-              <div className="section_meta">
-                <div className="section_meta-text">( Verified Schools )</div>
-                <div className="section_meta-text">Principals &amp; Administrators across India</div>
-              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -121,7 +115,7 @@ export default function TestimonialsPage() {
                         {"★".repeat(t.rating)}
                       </div>
                       <span className="label-mono text-[10px] text-black/40">
-                        ( 0{idx + 1} )
+                        0{idx + 1}
                       </span>
                     </div>
 

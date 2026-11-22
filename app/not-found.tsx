@@ -36,10 +36,6 @@ export default function NotFound() {
               </VantraButton>
             </div>
 
-            <div className="mt-12 pt-6 border-t border-[rgba(10,10,10,0.06)] w-full flex items-center justify-between text-[11px] label-mono text-[#a3a3a3]">
-              <span>VERITASCO CLOUD NETWORK</span>
-              <span>ORIGIN VERIFIED</span>
-            </div>
           </div>
         </ScrollReveal>
       </section>

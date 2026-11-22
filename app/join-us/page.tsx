@@ -304,9 +304,6 @@ export default function JoinUs() {
       <section className="pt-36 pb-12 md:pt-44 md:pb-16 bg-[#0a0a0a] text-white">
         <div className="padding-global">
           <div className="container-max max-w-4xl mx-auto text-center">
-            <div className="label-mono is-light mb-4">
-              ( Careers · Engineering &amp; Field )
-            </div>
             <h1 className="heading-style-h1 text-white mb-6">
               Build what’s next with us.
             </h1>
@@ -324,7 +321,7 @@ export default function JoinUs() {
             <div className="bg-white rounded-3xl border border-black/10 p-8 md:p-14 shadow-sm">
               <div className="mb-10 text-center">
                 <span className="label-mono mb-2 block">
-                  {step === 'form' ? '( 01 / Candidate Details )' : '( 02 / Verification )'}
+                  {step === 'form' ? '01 / Candidate Details' : '02 / Verification'}
                 </span>
                 <h2 className="heading-style-h3 text-[#0a0a0a]">
                   {step === 'form' ? 'Apply to VeritasCo' : 'Verify Your Email'}

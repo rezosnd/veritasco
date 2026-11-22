@@ -136,7 +136,6 @@ export default function ContactPage() {
             <div className="container-max">
               <div className="grid md:grid-cols-2 gap-12 items-center">
                 <div>
-                  <div className="label-mono is-light mb-3">( Response Commitment )</div>
                   <h2 className="heading-style-h2 text-white mb-6">
                     Zero waiting.
                     <br />

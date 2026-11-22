@@ -22,7 +22,6 @@ export default function HowItWorksPage() {
       {/* Stats strip */}
       <section className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 md:pb-24">
         <div className="border border-[rgba(10,10,10,0.08)] bg-[#ffffff] rounded-3xl p-8 md:p-12">
-          <div className="label-mono text-xs text-[#737373] mb-8">( Field Performance Metrics )</div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
             {[
               { value: "< 3 min", label: "For 50 Students" },

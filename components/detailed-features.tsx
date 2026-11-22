@@ -160,7 +160,6 @@ export function DetailedFeatures() {
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16 border-b border-[rgba(10,10,10,0.08)] pb-8">
         <div>
-          <div className="label-mono mb-3 text-[#737373]">( 11 Native Modules )</div>
           <h2 className="heading-style-h2 text-[#0a0a0a] tracking-tight">
             VeritasCo.Tech ERP Features
           </h2>
@@ -286,11 +285,6 @@ export function DetailedFeatures() {
               ))}
             </div>
 
-            {/* Footnote */}
-            <div className="mt-10 pt-6 border-t border-[rgba(10,10,10,0.06)] flex items-center justify-between text-xs text-[#737373]">
-              <span className="label-mono text-[10px]">VERITASCO ENTERPRISE ENGINE</span>
-              <span className="label-mono text-[10px]">INTEGRATED BIOMETRIC & CLOUD SYNC</span>
-            </div>
           </div>
         </div>
 

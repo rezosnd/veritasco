@@ -28,16 +28,11 @@ export default function CategoryProofPage() {
                   differentiation.
                 </h2>
               </div>
-              <div className="section_meta">
-                <div className="section_meta-text">( Portable Architecture )</div>
-                <div className="section_meta-text">Fixed hardware vs in-hand mobility</div>
-              </div>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8 mb-16">
               {/* Traditional */}
               <div className="p-8 md:p-12 rounded-2xl bg-white border border-black/10">
-                <div className="label-mono text-[10px] text-red-500 mb-4">( Legacy Approach )</div>
                 <h3 className="heading-style-h3 text-[#0a0a0a] mb-4">
                   Limitations of Traditional Solutions
                 </h3>
@@ -48,7 +43,6 @@ export default function CategoryProofPage() {
 
               {/* VeritasCo */}
               <div className="p-8 md:p-12 rounded-2xl bg-[#0a0a0a] text-white border border-white/10">
-                <div className="label-mono is-light text-[10px] text-emerald-400 mb-4">( VeritasCo Category )</div>
                 <h3 className="heading-style-h3 text-white mb-4">
                   Our Portable &amp; Flexible Approach
                 </h3>
@@ -60,7 +54,6 @@ export default function CategoryProofPage() {
 
             {/* Growth Strategy */}
             <div className="p-8 md:p-12 rounded-3xl bg-white border border-black/10 text-center max-w-4xl mx-auto">
-              <div className="label-mono text-[10px] mb-3">( Direct Outreach )</div>
               <h3 className="heading-style-h3 text-[#0a0a0a] mb-4">
                 Current Stage &amp; Growth Strategy
               </h3>

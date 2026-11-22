@@ -126,9 +126,7 @@ export default function ERPPage() {
                     <div className="heading-style-h2 text-[#0a0a0a] mb-2">
                       <StatsCounter end={s.end} suffix={s.suffix} />
                     </div>
-                    <div className="label-mono text-[10px] text-black/50">
-                      ( {s.label} )
-                    </div>
+                    <div className="label-mono text-[10px] text-black/50">{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -148,10 +146,6 @@ export default function ERPPage() {
                     One Platform.
                   </h2>
                 </div>
-                <div className="section_meta">
-                  <div className="section_meta-text">( Complete Suite )</div>
-                  <div className="section_meta-text">Everything your school needs</div>
-                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/10">
@@ -162,7 +156,7 @@ export default function ERPPage() {
                   >
                     <div className="flex items-center justify-between mb-8">
                       <m.icon className="w-5 h-5 text-white/60" />
-                      <span className="label-mono is-light text-[10px]">( {m.num} )</span>
+                      <span className="label-mono is-light text-[10px]">{m.num}</span>
                     </div>
                     <h3 className="font-display text-xl font-semibold text-white mb-3">
                       {m.title}
@@ -194,10 +188,6 @@ export default function ERPPage() {
                     <br />
                     further.
                   </h2>
-                </div>
-                <div className="section_meta">
-                  <div className="section_meta-text">( Deep Dive )</div>
-                  <div className="section_meta-text">Technical resources &amp; guides</div>
                 </div>
               </div>
 
@@ -239,10 +229,6 @@ export default function ERPPage() {
                     <br />
                     6 days.
                   </h2>
-                </div>
-                <div className="section_meta">
-                  <div className="section_meta-text">( Rapid Deployment )</div>
-                  <div className="section_meta-text">Zero-downtime transition</div>
                 </div>
               </div>
 

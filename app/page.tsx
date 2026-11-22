@@ -1,12 +1,17 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { MainNav } from "@/components/main-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { VantraButton } from "@/components/vantra-button"
 import { CalDirectEmbed } from "@/components/cal-direct-embed"
+import { ScrollReveal } from "@/components/scroll-reveal"
+import { WordRotate } from "@/components/word-rotate"
+import { WordReveal } from "@/components/word-reveal"
+import { Tilt } from "@/components/tilt"
+import { TopographyBackground } from "@/components/animate-ui/backgrounds/topography"
 import BookingModal from "@/components/booking-modal"
 import ContactSupportModal from "@/components/contact-support-modal"
 import {
@@ -23,6 +28,25 @@ export default function Home() {
   const [isBookingOpen, setIsBookingOpen] = useState(false)
   const [isSupportOpen, setIsSupportOpen] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
+  const [scrollProgress, setScrollProgress] = useState(0)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const h = document.documentElement
+      const max = h.scrollHeight - h.clientHeight
+      setScrollProgress(max > 0 ? h.scrollTop / max : 0)
+    }
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  const handleSpotlight = (e: { clientX: number; clientY: number; currentTarget: HTMLElement }) => {
+    const el = e.currentTarget
+    const r = el.getBoundingClientRect()
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`)
+    el.style.setProperty("--my", `${e.clientY - r.top}px`)
+  }
 
   const faqItems = [
     {
@@ -50,6 +74,9 @@ export default function Home() {
   return (
     <>
       <main className="relative min-h-svh overflow-x-hidden bg-[#f5f4f0] text-[#0a0a0a]">
+        {/* Scroll progress */}
+        <div className="scroll-progress" style={{ transform: `scaleX(${scrollProgress})` }} aria-hidden="true" />
+
         {/* Top Minimal Floating Navbar */}
         <MainNav
           onSupportOpen={() => setIsSupportOpen(true)}
@@ -67,29 +94,49 @@ export default function Home() {
                 fill
                 priority
                 quality={95}
-                className="object-cover scale-105"
+                className="object-cover animate-hero-bg"
               />
             </div>
 
+            {/* Ambient drifting glows */}
+            <div className="hero_glow" aria-hidden="true" />
+            <div className="hero_glow is-second" aria-hidden="true" />
+
+            {/* Interactive topographic terrain — cursor raises a peak, clicks drop waves */}
+            <TopographyBackground
+              className="absolute inset-0 z-[5] flex flex-col justify-end"
+              lineColor="rgba(245, 244, 240, 0.30)"
+              speed={0.6}
+              peak={0.9}
+            >
             <div className="hero_content">
               <div className="padding-global">
                 <div className="container-max">
                   <div className="hero_layout">
                     {/* Left Column: Editorial Heading & Subtitle */}
                     <div className="max-w-2xl">
+
                       <h1 className="heading-style-h0 text-white mb-6">
-                        Build.{" "}
-                        <br />
-                        Every System.{" "}
-                        <br />
-                        Smarter.
+                        <span className="hero-mask">
+                          <span style={{ animationDelay: "0.15s" }}>Build.</span>
+                        </span>
+                        <span className="hero-mask">
+                          <span className="hero-title-outline" style={{ animationDelay: "0.3s" }}>
+                            Every System.
+                          </span>
+                        </span>
+                        <span className="hero-mask">
+                          <span style={{ animationDelay: "0.45s" }}>
+                            <WordRotate words={["Smarter.", "Faster.", "Sharper.", "Stronger."]} />
+                          </span>
+                        </span>
                       </h1>
 
-                      <p className="text-sm sm:text-base md:text-lg font-normal leading-relaxed text-[#f5f4f0]/75 max-w-lg mb-8">
+                      <p className="text-sm sm:text-base md:text-lg font-normal leading-relaxed text-[#f5f4f0]/75 max-w-lg mb-8 hero-fade" style={{ animationDelay: "0.65s" }}>
                         We engineer unified operational platforms — from India&apos;s #1 School ERP &amp; Handheld Biometrics to QR Restaurant POS, Nidhi Core Banking, and Custom Software Architecture.
                       </p>
 
-                      <div className="buttons_row">
+                      <div className="buttons_row hero-fade" style={{ animationDelay: "0.85s" }}>
                         <VantraButton
                           href="#work"
                           variant="light"
@@ -112,6 +159,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            </TopographyBackground>
           </section>
         </div>
 
@@ -120,15 +168,13 @@ export default function Home() {
           <div className="padding-global">
             <div className="container-max">
               <div className="statement_wrap">
-                <p className="statement_text">
-                  VeritasCo builds School ERP, digital{" "}
-                  <br className="hidden md:inline" />
-                  POS, and local commerce. All of it{" "}
-                  <br className="hidden md:inline" />
-                  made to hold together.
-                </p>
+                <WordReveal
+                  className="statement_text"
+                  text="VeritasCo builds School ERP, digital POS, and local commerce. All of it made to hold together."
+                />
 
                 {/* Infinite Partner / Institution Marquee */}
+                <ScrollReveal animation="fade-up" delay={200}>
                 <div className="statement_marquee">
                   <div className="statement_track">
                     {/* First Loop */}
@@ -181,6 +227,7 @@ export default function Home() {
                   </div>
                   <div className="statement_cover" />
                 </div>
+                </ScrollReveal>
               </div>
             </div>
           </div>
@@ -191,6 +238,7 @@ export default function Home() {
           <div className="padding-global">
             <div className="container-max">
               {/* Header */}
+              <ScrollReveal animation="fade-up">
               <div className="section_header">
                 <div>
                   <h2 className="heading-style-h2 text-[#0a0a0a]">
@@ -199,15 +247,14 @@ export default function Home() {
                     that last.
                   </h2>
                 </div>
-                <div className="section_meta">
-                  <div className="section_meta-text">( Featured Solutions )</div>
-                  <div className="section_meta-text">ERP, POS, Banking, Super App</div>
-                </div>
               </div>
+              </ScrollReveal>
 
               {/* 2x2 Grid */}
               <div className="work_grid">
                 {/* Card 1: School ERP */}
+                <ScrollReveal animation="fade-up" delay={0}>
+                <Tilt>
                 <Link href="/erp" className="work_card group">
                   <Image
                     src="/erp_hero_bg.png"
@@ -231,8 +278,12 @@ export default function Home() {
                     </div>
                   </div>
                 </Link>
+                </Tilt>
+                </ScrollReveal>
 
                 {/* Card 2: Restaurant POS */}
+                <ScrollReveal animation="fade-up" delay={120}>
+                <Tilt>
                 <Link href="/pos" className="work_card group">
                   <Image
                     src="/pos-bg.png"
@@ -256,8 +307,12 @@ export default function Home() {
                     </div>
                   </div>
                 </Link>
+                </Tilt>
+                </ScrollReveal>
 
                 {/* Card 3: BazarChowk Super App */}
+                <ScrollReveal animation="fade-up" delay={240}>
+                <Tilt>
                 <a
                   href="https://bazarchowk.com/"
                   target="_blank"
@@ -286,8 +341,12 @@ export default function Home() {
                     </div>
                   </div>
                 </a>
+                </Tilt>
+                </ScrollReveal>
 
                 {/* Card 4: Nidhi Banking Software */}
+                <ScrollReveal animation="fade-up" delay={360}>
+                <Tilt>
                 <Link href="/nidhi" className="work_card group">
                   <Image
                     src="/workspace.png"
@@ -311,33 +370,51 @@ export default function Home() {
                     </div>
                   </div>
                 </Link>
+                </Tilt>
+                </ScrollReveal>
               </div>
             </div>
           </div>
         </section>
 
+        {/* ══ EDITORIAL PRODUCT TICKER ══ */}
+        <div className="giant_marquee" aria-hidden="true">
+          <div className="giant_track">
+            {[0, 1].map((i) => (
+              <span className="giant_set" key={i}>
+                <span className="giant_word">School ERP</span>
+                <span className="giant_sep">◆</span>
+                <span className="giant_word">Restaurant POS</span>
+                <span className="giant_sep">◆</span>
+                <span className="giant_word">Nidhi Banking</span>
+                <span className="giant_sep">◆</span>
+                <span className="giant_word">BazarChowk</span>
+                <span className="giant_sep">◆</span>
+              </span>
+            ))}
+          </div>
+        </div>
+
         {/* ══ 4. SERVICES / PRACTICES (What we actually do.) ══ */}
         <section id="services" data-screen-label="Services" className="section_services padding-section">
           <div className="padding-global">
             <div className="container-max">
+              <ScrollReveal animation="fade-up">
               <div className="section_header">
                 <div>
                   <h2 className="heading-style-h2 text-[#0a0a0a]">
-                    What we{" "}
+                    What{" "}
                     <br className="hidden sm:inline" />
-                    actually do.
+                    we do.
                   </h2>
                 </div>
-                <div className="section_meta">
-                  <div className="section_meta-text">( Four core practices )</div>
-                  <div className="section_meta-text">One senior engineering team</div>
-                </div>
               </div>
+              </ScrollReveal>
 
               <div className="services_grid">
                 {/* 001 */}
-                <div className="services_card">
-                  <div className="label-mono">( 001 )</div>
+                <ScrollReveal animation="fade-up" delay={0}>
+                <div className="services_card spotlight" onMouseMove={handleSpotlight}>
                   <div className="services_glyph-wrap">
                     <GraduationCap className="w-5 h-5 text-[#0a0a0a]" />
                   </div>
@@ -348,10 +425,11 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
+                </ScrollReveal>
 
                 {/* 002 */}
-                <div className="services_card">
-                  <div className="label-mono">( 002 )</div>
+                <ScrollReveal animation="fade-up" delay={100}>
+                <div className="services_card spotlight" onMouseMove={handleSpotlight}>
                   <div className="services_glyph-wrap">
                     <Utensils className="w-5 h-5 text-[#0a0a0a]" />
                   </div>
@@ -362,10 +440,11 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
+                </ScrollReveal>
 
                 {/* 003 */}
-                <div className="services_card">
-                  <div className="label-mono">( 003 )</div>
+                <ScrollReveal animation="fade-up" delay={200}>
+                <div className="services_card spotlight" onMouseMove={handleSpotlight}>
                   <div className="services_glyph-wrap">
                     <ShoppingCart className="w-5 h-5 text-[#0a0a0a]" />
                   </div>
@@ -376,10 +455,11 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
+                </ScrollReveal>
 
                 {/* 004 */}
-                <div className="services_card">
-                  <div className="label-mono">( 004 )</div>
+                <ScrollReveal animation="fade-up" delay={300}>
+                <div className="services_card spotlight" onMouseMove={handleSpotlight}>
                   <div className="services_glyph-wrap">
                     <Landmark className="w-5 h-5 text-[#0a0a0a]" />
                   </div>
@@ -390,6 +470,7 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
+                </ScrollReveal>
               </div>
             </div>
           </div>
@@ -399,12 +480,10 @@ export default function Home() {
         <section id="custom-software" className="padding-section pt-0">
           <div className="padding-global">
             <div className="container-max">
-              <div className="border border-[rgba(10,10,10,0.08)] bg-white rounded-3xl p-6 sm:p-10 lg:p-14 shadow-sm">
+              <ScrollReveal animation="fade-up">
+              <div className="border border-[rgba(10,10,10,0.08)] bg-white rounded-3xl p-6 sm:p-10 lg:p-14 shadow-sm spotlight" onMouseMove={handleSpotlight}>
                 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 pb-8 border-b border-[rgba(10,10,10,0.08)]">
                   <div>
-                    <div className="label-mono mb-2 text-[#737373]">
-                      ( Direct Calendar Integration · Cal.com )
-                    </div>
                     <h2 className="heading-style-h2 text-[#0a0a0a] tracking-tight">
                       Create Custom Software{" "}
                       <br className="hidden sm:inline" />
@@ -427,9 +506,9 @@ export default function Home() {
                     <span>·</span>
                     <span>Direct Phone: <a href="tel:+918709442363" className="text-[#0a0a0a] font-medium hover:underline">+91-8709442363</a></span>
                   </div>
-                  <span className="label-mono text-[11px] text-[#a3a3a3]">VERITASCO ENGINEERING DESK</span>
                 </div>
               </div>
+              </ScrollReveal>
             </div>
           </div>
         </section>
@@ -438,23 +517,22 @@ export default function Home() {
         <section id="testimonials" data-screen-label="Testimonials" className="section_testimonials padding-section pt-0">
           <div className="padding-global">
             <div className="container-max">
+              <ScrollReveal animation="fade-up">
               <div className="section_header">
                 <div>
                   <h2 className="heading-style-h2 text-[#0a0a0a]">
-                    What clients{" "}
+                    What our{" "}
                     <br className="hidden sm:inline" />
-                    say back.
+                    clients say.
                   </h2>
                 </div>
-                <div className="section_meta">
-                  <div className="section_meta-text">( 4.9 / 5 Rating )</div>
-                  <div className="section_meta-text">Across 500+ schools &amp; venues since 2023</div>
-                </div>
               </div>
+              </ScrollReveal>
 
               <div className="testimonial_grid">
                 {/* Vantra Score Card */}
-                <div className="testimonial_card is-score">
+                <ScrollReveal animation="fade-up" delay={0}>
+                <div className="testimonial_card is-score spotlight spotlight-dark" onMouseMove={handleSpotlight}>
                   <div className="testimonial_score-row">
                     <div className="testimonial_score">
                       <span>4.9</span>
@@ -485,9 +563,11 @@ export default function Home() {
                     <div className="testimonial_faces-label">Trusted by 50,000+ daily users</div>
                   </div>
                 </div>
+                </ScrollReveal>
 
                 {/* Card 1 */}
-                <div className="testimonial_card">
+                <ScrollReveal animation="fade-up" delay={100}>
+                <div className="testimonial_card spotlight" onMouseMove={handleSpotlight}>
                   <div className="testimonial_person">
                     <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center font-bold text-sm">
                       RK
@@ -501,9 +581,11 @@ export default function Home() {
                     "VeritasCo ERP transformed our attendance. 1,200 students are checked in under 12 minutes every morning with zero proxy marking. Outstanding engineering."
                   </div>
                 </div>
+                </ScrollReveal>
 
                 {/* Card 2 */}
-                <div className="testimonial_card">
+                <ScrollReveal animation="fade-up" delay={200}>
+                <div className="testimonial_card spotlight" onMouseMove={handleSpotlight}>
                   <div className="testimonial_person">
                     <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center font-bold text-sm">
                       VS
@@ -517,9 +599,11 @@ export default function Home() {
                     "Table turnover increased by 35% in our first two weeks. Customers scan the QR, order instantly, and tickets stream straight to the kitchen display."
                   </div>
                 </div>
+                </ScrollReveal>
 
                 {/* Card 3 */}
-                <div className="testimonial_card">
+                <ScrollReveal animation="fade-up" delay={300}>
+                <div className="testimonial_card spotlight" onMouseMove={handleSpotlight}>
                   <div className="testimonial_person">
                     <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center font-bold text-sm">
                       SS
@@ -533,6 +617,7 @@ export default function Home() {
                     "Parents love the instant WhatsApp/SMS notification the moment their child enters school. Fee collection dues dropped by 40% in our first quarter."
                   </div>
                 </div>
+                </ScrollReveal>
               </div>
             </div>
           </div>
@@ -544,18 +629,21 @@ export default function Home() {
             <div className="container-max">
               <div className="faq_layout">
                 {/* Left Column: Sticky Heading */}
+                <ScrollReveal animation="slide-right">
                 <div className="faq_head">
                   <h2 className="heading-style-h2 text-[#0a0a0a]">
-                    Before{" "}
+                    Frequently{" "}
                     <br className="hidden sm:inline" />
-                    you brief us.
+                    asked questions.
                   </h2>
                   <p className="mt-4 text-sm text-[#737373] max-w-xs font-normal leading-relaxed">
                     Clear answers on implementation timelines, hardware specs, and software support.
                   </p>
                 </div>
+                </ScrollReveal>
 
                 {/* Right Column: Accordion */}
+                <ScrollReveal animation="slide-left" delay={150}>
                 <div className="faq_list">
                   {faqItems.map((item, idx) => {
                     const isOpen = openFaq === idx
@@ -579,6 +667,7 @@ export default function Home() {
                     )
                   })}
                 </div>
+                </ScrollReveal>
               </div>
             </div>
           </div>
@@ -596,8 +685,15 @@ export default function Home() {
               />
             </div>
 
+            <TopographyBackground
+              className="absolute inset-0 z-[2] flex flex-col justify-center"
+              lineColor="rgba(245, 244, 240, 0.16)"
+              speed={0.4}
+              peak={0.6}
+            >
             <div className="padding-global">
               <div className="container-max">
+                <ScrollReveal animation="fade-up">
                 <div className="careers_content">
                   <div className="careers_title-wrap">
                     <h2 className="careers_title">
@@ -627,8 +723,10 @@ export default function Home() {
                     </VantraButton>
                   </div>
                 </div>
+                </ScrollReveal>
               </div>
             </div>
+            </TopographyBackground>
           </section>
         </div>
 

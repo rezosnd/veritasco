@@ -216,10 +216,6 @@ export default function FoundersPage() {
                     founders.
                   </h2>
                 </div>
-                <div className="section_meta">
-                  <div className="section_meta-text">( Two Leaders )</div>
-                  <div className="section_meta-text">Engineering &amp; Strategy</div>
-                </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-8 md:gap-12">
@@ -263,7 +259,6 @@ export default function FoundersPage() {
                       <span>LinkedIn Profile</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
-                    <span className="label-mono is-light text-[10px]">( CEO )</span>
                   </div>
                 </article>
 
@@ -307,7 +302,6 @@ export default function FoundersPage() {
                       <span>LinkedIn Profile</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
-                    <span className="label-mono is-light text-[10px]">( CTO )</span>
                   </div>
                 </article>
               </div>
@@ -326,10 +320,6 @@ export default function FoundersPage() {
                     <br />
                     solutions.
                   </h2>
-                </div>
-                <div className="section_meta">
-                  <div className="section_meta-text">( 06 Solution Areas )</div>
-                  <div className="section_meta-text">What Veritasco delivers</div>
                 </div>
               </div>
 

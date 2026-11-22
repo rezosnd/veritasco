@@ -85,16 +85,11 @@ export default function POSPage() {
                     works.
                   </h2>
                 </div>
-                <div className="section_meta">
-                  <div className="section_meta-text">( 04 Steps )</div>
-                  <div className="section_meta-text">From scan to automated payment</div>
-                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/10">
                 {steps.map((st) => (
                   <div key={st.num} className="p-8 md:p-10 border-r border-b border-white/10 hover:bg-white/[0.03] transition-colors">
-                    <span className="label-mono is-light text-[10px] mb-6 block">( {st.num} )</span>
                     <h3 className="font-display text-xl font-semibold text-white mb-3">
                       {st.title}
                     </h3>
@@ -119,10 +114,6 @@ export default function POSPage() {
                     <br />
                     restaurant operations.
                   </h2>
-                </div>
-                <div className="section_meta">
-                  <div className="section_meta-text">( High Volume )</div>
-                  <div className="section_meta-text">Peak hour resilience</div>
                 </div>
               </div>
 
@@ -186,10 +177,6 @@ export default function POSPage() {
                     <br />
                     &amp; restaurateurs.
                   </h2>
-                </div>
-                <div className="section_meta">
-                  <div className="section_meta-text">( 4.8 / 5 Rating )</div>
-                  <div className="section_meta-text">Across casual dining, cafes, and QSRs</div>
                 </div>
               </div>
 

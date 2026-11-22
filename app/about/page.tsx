@@ -53,7 +53,6 @@ export default function AboutPage() {
           <div className="container-max">
             <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-start">
               <div>
-                <div className="label-mono is-light mb-4">( Studio Profile )</div>
                 <h2 className="heading-style-h2 text-white">
                   We are constantly
                   <br />
@@ -103,10 +102,6 @@ export default function AboutPage() {
                   services.
                 </h2>
               </div>
-              <div className="section_meta">
-                <div className="section_meta-text">( 05 Capabilities )</div>
-                <div className="section_meta-text">End-to-end technology</div>
-              </div>
             </div>
 
             {/* Editorial Tab Layout */}
@@ -122,7 +117,7 @@ export default function AboutPage() {
                   >
                     <div className="flex items-center gap-6">
                       <span className={`label-mono text-xs ${active === idx ? "text-[#0a0a0a]" : "text-black/30"}`}>
-                        ( {svc.num} )
+                        {svc.num}
                       </span>
                       <span className={`font-display text-2xl md:text-3xl font-medium tracking-tight transition-colors ${active === idx ? "text-[#0a0a0a]" : "text-black/35 group-hover:text-black/70"}`}>
                         {svc.title}
@@ -135,7 +130,6 @@ export default function AboutPage() {
 
               {/* Right Column: Active Description Panel */}
               <div className="flex flex-col justify-center bg-white p-8 md:p-12 rounded-2xl border border-black/5 shadow-sm min-h-[300px]">
-                <div className="label-mono mb-4">( Capability {SERVICES[active].num} )</div>
                 <h3 className="heading-style-h3 text-[#0a0a0a] mb-4">
                   {SERVICES[active].title}
                 </h3>
@@ -164,10 +158,6 @@ export default function AboutPage() {
                   <br />
                   reliability.
                 </h2>
-              </div>
-              <div className="section_meta">
-                <div className="section_meta-text">( Engineering Studio )</div>
-                <div className="section_meta-text">Cloud-native infrastructure</div>
               </div>
             </div>
 
@@ -198,7 +188,6 @@ export default function AboutPage() {
           <div className="container-max">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div>
-                <div className="label-mono mb-3">( Trusted Scale )</div>
                 <h2 className="heading-style-h2 text-[#0a0a0a] mb-6">
                   Our Clients.
                 </h2>
@@ -247,10 +236,6 @@ export default function AboutPage() {
                   <br />
                   Veritasco.
                 </h2>
-              </div>
-              <div className="section_meta">
-                <div className="section_meta-text">( Leadership )</div>
-                <div className="section_meta-text">Founders & Engineering</div>
               </div>
             </div>
 
