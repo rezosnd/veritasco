@@ -8,9 +8,10 @@ import { usePathname, useRouter } from "next/navigation"
 interface MainNavProps {
   onSupportOpen?: () => void
   onBookingOpen?: () => void
+  editorial?: boolean
 }
 
-export function MainNav({ onSupportOpen, onBookingOpen }: MainNavProps) {
+export function MainNav({ onSupportOpen, onBookingOpen, editorial = false }: MainNavProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [solutionsOpen, setSolutionsOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
@@ -91,6 +92,14 @@ export function MainNav({ onSupportOpen, onBookingOpen }: MainNavProps) {
               </span>
             </Link>
 
+            {editorial && (
+              <nav className="editorial_nav-links" aria-label="Homepage sections">
+                <a href="#services" onClick={() => setMenuOpen(false)}>Services <span aria-hidden="true">↗</span></a>
+                <a href="#work" onClick={() => setMenuOpen(false)}>Solutions <span aria-hidden="true">↗</span></a>
+                <Link href="/about">About <span aria-hidden="true">↗</span></Link>
+              </nav>
+            )}
+
             {/* Center Tagline */}
             <div className="nav_page-title text-white/70">
               One ecosystem, zero handoffs
@@ -106,7 +115,7 @@ export function MainNav({ onSupportOpen, onBookingOpen }: MainNavProps) {
                 }}
                 className="hidden sm:inline-flex items-center text-[11px] font-mono uppercase tracking-[0.14em] text-white/90 hover:text-white bg-white/10 hover:bg-white/15 px-3.5 py-1.5 rounded-full border border-white/20 transition-all cursor-pointer"
               >
-                Book Demo
+                  Book Demo {editorial && <span className="ml-2" aria-hidden="true">↗</span>}
               </button>
 
               <button
