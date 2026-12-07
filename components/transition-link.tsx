@@ -1,7 +1,7 @@
 "use client"
 
-import { useRouter } from "next/navigation"
-import { ReactNode, MouseEvent } from "react"
+import Link from "next/link"
+import type { ReactNode } from "react"
 
 interface TransitionLinkProps {
   href: string
@@ -12,21 +12,9 @@ interface TransitionLinkProps {
 }
 
 export function TransitionLink({ href, children, className, style, onClick }: TransitionLinkProps) {
-  const router = useRouter()
-
-  const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault()
-    onClick?.()
-    if ("startViewTransition" in document) {
-      ;(document as any).startViewTransition(() => router.push(href))
-    } else {
-      router.push(href)
-    }
-  }
-
   return (
-    <a href={href} onClick={handleClick} className={className} style={style}>
+    <Link href={href} onClick={onClick} className={className} style={style}>
       {children}
-    </a>
+    </Link>
   )
 }

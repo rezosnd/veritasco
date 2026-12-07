@@ -52,11 +52,7 @@ export function MainNav({ onSupportOpen, onBookingOpen, editorial = false }: Mai
       window.open(href, "_blank", "noopener,noreferrer")
       return
     }
-    if ("startViewTransition" in document) {
-      ;(document as any).startViewTransition(() => router.push(href))
-    } else {
-      router.push(href)
-    }
+    router.push(href)
   }, [router])
 
   return (

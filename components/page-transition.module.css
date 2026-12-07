@@ -1,0 +1,76 @@
+.overlay {
+  --duration: 510ms;
+  --ease: cubic-bezier(.65, 0, .22, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  animation: lifetime var(--duration) step-end both;
+}
+
+.overlay::before, .overlay::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.overlay[data-page-transition="split"]::before,
+.overlay[data-page-transition="split"]::after {
+  background: linear-gradient(120deg, #0a161c, #294651);
+  animation: split var(--duration) var(--ease) both;
+}
+.overlay[data-page-transition="split"]::before { bottom: 50%; --exit: -101%; }
+.overlay[data-page-transition="split"]::after { top: 50%; --exit: 101%; }
+
+.overlay[data-page-transition="wipe"]::before {
+  background: #90a8ad;
+  animation: wipe var(--duration) var(--ease) both;
+}
+.overlay[data-page-transition="wipe"]::after {
+  background: linear-gradient(110deg, #10242d, #365864);
+  animation: wipe calc(var(--duration) - 66ms) var(--ease) both;
+}
+
+.overlay[data-page-transition="curtain"] {
+  --duration: 460ms;
+}
+.overlay[data-page-transition="curtain"]::before {
+  background: linear-gradient(175deg, #f1f5f3 40%, #d0dedf);
+  animation: curtain var(--duration) var(--ease) both;
+}
+.overlay[data-page-transition="curtain"]::after { content: none; }
+
+.overlay[data-page-transition="fade"] {
+  --duration: 290ms;
+}
+.overlay[data-page-transition="fade"]::before {
+  background: #ebf0ee;
+  animation: fade var(--duration) ease-out both;
+}
+.overlay[data-page-transition="fade"]::after { content: none; }
+
+@keyframes lifetime {
+  from { visibility: visible; }
+  to { visibility: hidden; }
+}
+@keyframes split {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--exit)); }
+}
+@keyframes wipe {
+  from { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  57% { clip-path: polygon(62% 0, 100% 0, 100% 100%, 43% 100%); }
+  to { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); }
+}
+@keyframes curtain {
+  from { transform: translateY(0); }
+  to { transform: translateY(-103%); }
+}
+@keyframes fade {
+  from { opacity: .58; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay { display: none; }
+}

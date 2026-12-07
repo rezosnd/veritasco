@@ -3,6 +3,7 @@ import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
+import { PageTransition } from '@/components/page-transition'
 
 import './globals.css'
 import type { Viewport } from 'next'
@@ -475,6 +476,7 @@ export default function RootLayout({
         />
 
         {children}
+        <PageTransition />
         <Analytics />
         <SpeedInsights />
       </body>
