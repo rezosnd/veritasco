@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, GraduationCap, Landmark, Pause, Play, Plus, ShoppingCart, Utensils } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, GraduationCap, ImageIcon, Landmark, Pause, Play, Plus, ShoppingCart, Utensils } from "lucide-react"
 import { MainNav } from "@/components/main-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { VantraButton } from "@/components/vantra-button"
@@ -23,10 +23,12 @@ const products = [
     alt: "School ERP Platform",
     href: "/erp",
     icon: GraduationCap,
+    features: ["Biometric attendance", "Fee management", "Student LMS"],
+    cover: "/veritasco-school-erp-artwork.webp",
     description: "In-hand biometric attendance, automated fee management, student LMS, and parent tracking apps.",
   },
   {
-    name: "Restaurant POSr",
+    name: "Restaurant POS",
     service: "Restaurant POS",
     category: "QR Ordering & KDS",
     year: "2026",
@@ -34,6 +36,9 @@ const products = [
     alt: "Restaurant POS System",
     href: "/pos",
     icon: Utensils,
+    features: ["QR ordering", "Kitchen display", "UPI billing"],
+    preview: "/veritasco-pos-preview.webp",
+    cover: "/pos-bg.png",
     description: "QR table ordering, real-time kitchen displays, auto-billing with instant UPI, and inventory sync.",
   },
   {
@@ -46,10 +51,12 @@ const products = [
     href: "https://bazarchowk.com/",
     external: true,
     icon: ShoppingCart,
+    features: ["Local shops", "Essentials", "Rapid delivery"],
+    cover: "/veritasco-commerce-work.webp",
     description: "BazarChowk super app connecting towns and villages with rapid 10-minute essential deliveries.",
   },
   {
-    name: "Nidhi Bankingr",
+    name: "Nidhi Banking",
     service: "Nidhi Banking",
     category: "Govt Act Core Banking",
     year: "2025",
@@ -57,6 +64,8 @@ const products = [
     alt: "Nidhi Banking Software",
     href: "/nidhi",
     icon: Landmark,
+    features: ["Core banking", "IMPS / NEFT", "MIS reports"],
+    cover: "/veritasco-banking-work.webp",
     description: "Enterprise banking platform strictly per Government Act with IMPS/NEFT and 100+ MIS reports.",
   },
 ]
@@ -255,8 +264,41 @@ function Hero({ onBookingOpen }: { onBookingOpen: () => void }) {
 }
 
 function Overview() {
+  const overviewRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const section = overviewRef.current
+    if (!section) return
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    let frame: number | null = null
+
+    const update = () => {
+      if (motion.matches || frame !== null) return
+      frame = requestAnimationFrame(() => {
+        frame = null
+        const { top, height } = section.getBoundingClientRect()
+        const viewport = window.innerHeight
+        const progress = Math.max(0, Math.min(1, (viewport - top) / (viewport + height)))
+        section.style.setProperty("--overview-shift", `${14 * progress - 7}%`)
+        section.style.setProperty("--overview-ink-first", `${Math.max(0, Math.min(100, (progress - 0.23) * 325))}%`)
+        section.style.setProperty("--overview-ink-last", `${Math.max(0, Math.min(100, (progress - 0.4) * 340))}%`)
+      })
+    }
+
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+    motion.addEventListener("change", update)
+    return () => {
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+      motion.removeEventListener("change", update)
+      if (frame !== null) cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
-    <section id="overview" className={`${styles.section} ${styles.overview}`} aria-labelledby="overview-title">
+    <section ref={overviewRef} id="overview" className={`${styles.section} ${styles.overview}`} aria-labelledby="overview-title">
       <div className={`${styles.frame} ${styles.overviewGrid}`}>
         <ScrollReveal className={styles.overviewVisual}>
           <p className={styles.overviewLabel}>About us</p>
@@ -301,6 +343,85 @@ function Overview() {
             <div><dt>Daily users</dt><dd>50,000+</dd></div>
             <div><dt>Client rating</dt><dd>4.9<small>/5</small></dd></div>
           </dl>
+        </ScrollReveal>
+      </div>
+    </section>
+  )
+}
+
+function Services() {
+  const [hovered, setHovered] = useState<number | null>(null)
+  const [focused, setFocused] = useState<number | null>(null)
+  const [pinned, setPinned] = useState<number | null>(null)
+  const preview = hovered ?? focused ?? pinned
+
+  return (
+    <section id="services" className={`${styles.section} ${styles.services}`} aria-labelledby="services-title">
+      <div className={styles.frame}>
+        <ScrollReveal className={styles.servicesHeading}>
+          <h2 id="services-title" className={styles.title}>What we do.</h2>
+          <VantraButton href="#work" variant="ghost" ariaLabel="Explore VeritasCo solutions">Explore Solutions</VantraButton>
+        </ScrollReveal>
+        <div className={styles.serviceLabels} aria-hidden="true"><span>Services</span><span>Includes</span></div>
+        <ul className={styles.serviceList}>
+          {products.map((product, index) => (
+            <li key={product.name} className={styles.serviceRow} data-preview={preview === index}
+              onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(index) }}
+              onPointerLeave={event => { if (event.pointerType === "mouse") setHovered(null) }}
+              onFocus={event => setFocused(event.target.matches("a:focus-visible") ? index : null)}
+              onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(null) }}
+              onKeyDown={event => {
+                if (event.key === "Escape") {
+                  setHovered(null)
+                  setFocused(null)
+                  setPinned(null)
+                }
+              }}>
+              <h3>
+                <ProductLink product={product} className={styles.serviceName}>
+                  <product.icon size={23} strokeWidth={1.45} aria-hidden="true" />
+                  {product.service}
+                </ProductLink>
+              </h3>
+              <div className={styles.serviceDetails}>
+                <ul className={styles.serviceTags}>{product.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+                <p>{product.description}</p>
+              </div>
+              <div className={styles.serviceActions}>
+                <button type="button" className={styles.circle} aria-pressed={pinned === index}
+                  aria-label={`Keep ${product.service} preview open`}
+                  onClick={() => setPinned(current => current === index ? null : index)}>
+                  <ImageIcon size={17} aria-hidden="true" />
+                </button>
+                <ProductLink product={product} className={styles.circle}>
+                  <span className="sr-only">Explore {product.service}</span>
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </ProductLink>
+              </div>
+              <div className={styles.servicePreview} aria-hidden="true">
+                <div className={styles.previewStack}>
+                  <div className={styles.previewBack}><Image src={product.image} alt="" fill sizes="170px" /></div>
+                  <div className={styles.previewFront}><Image src={product.preview ?? product.cover} alt="" fill sizes="170px" /></div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function ProjectInterlude() {
+  return (
+    <section className={styles.interlude} aria-labelledby="interlude-title">
+      <div className={styles.interludeMedia} aria-hidden="true">
+        <Image src="/veritasco-projects-interlude.webp" alt="" fill unoptimized />
+      </div>
+      <div className={`${styles.frame} ${styles.interludeContent}`}>
+        <ScrollReveal threshold={0.08}>
+          <h2 id="interlude-title">Built for daily<br /> operations.</h2>
+          <VantraButton href="#work" variant="light">Explore Projects</VantraButton>
         </ScrollReveal>
       </div>
     </section>
@@ -372,24 +493,8 @@ export default function Home() {
 
         <Overview />
 
-        <section id="services" className={`${styles.section} ${styles.services}`} aria-labelledby="services-title">
-          <div className={styles.frame}>
-            <ScrollReveal className={styles.servicesHeading}>
-              <h2 id="services-title" className={styles.title}>What we do.</h2>
-              <VantraButton href="#work" variant="ghost" ariaLabel="Explore VeritasCo solutions">Explore Solutions</VantraButton>
-            </ScrollReveal>
-            <div className={styles.serviceList}>
-              {products.map(product => (
-                <ProductLink key={product.name} product={product} className={styles.serviceRow}>
-                  <product.icon size={23} strokeWidth={1.45} aria-hidden="true" />
-                  <h3>{product.service}</h3>
-                  <p>{product.description}</p>
-                  <span className={styles.circle}><ArrowUpRight size={17} aria-hidden="true" /></span>
-                </ProductLink>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Services />
+        <ProjectInterlude />
 
         <div className={styles.ticker} aria-label="Institutions" data-paused={tickerPaused}>
           <button type="button" className={styles.tickerControl} onClick={() => setTickerPaused(paused => !paused)}
@@ -407,13 +512,19 @@ export default function Home() {
 
         <section id="work" className={`${styles.section} ${styles.work}`} aria-labelledby="work-title">
           <div className={styles.frame}>
-            <ScrollReveal><h2 id="work-title" className={styles.title}>Solutions<br /> that last.</h2></ScrollReveal>
-            <div className={styles.workGrid}>
+            <ScrollReveal className={styles.workHeading}>
+              <div>
+                <p className={styles.overviewLabel}>Selected work</p>
+                <h2 id="work-title" className={styles.title}>Solutions<br /> that last.</h2>
+              </div>
+              <VantraButton href="#projects" variant="ghost">View Projects</VantraButton>
+            </ScrollReveal>
+            <div id="projects" className={styles.workGrid}>
               {products.map((product, index) => (
                 <ScrollReveal key={product.name} delay={index % 2 * 120}>
                   <ProductLink product={product} className={styles.project}>
                     <div className={styles.projectImage}>
-                      <Image src={product.image} alt={product.alt} fill sizes="(max-width: 760px) 92vw, 54vw" />
+                      <Image src={product.cover} alt={product.alt} fill sizes="(max-width: 760px) 92vw, 54vw" />
                     </div>
                     <div className={styles.projectMeta}>
                       <div>
